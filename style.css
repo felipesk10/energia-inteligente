@@ -1,5 +1,4 @@
 
-/* Configuracoes gerais da pagina */
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f5;
@@ -7,7 +6,6 @@ body {
     color: #333;
 }
 
-/* Cabecalho do site */
 header {
     background-color: #218c5a;
     color: white;
@@ -19,14 +17,13 @@ header h1 {
     margin-bottom: 10px;
 }
 
-/* Conteudo principal */
 main {
     max-width: 800px;
     margin: 30px auto;
     padding: 0 15px;
 }
 
-/* Caixas das secoes */
+
 section {
     background-color: white;
     padding: 20px;
@@ -35,20 +32,17 @@ section {
     box-shadow: 0 2px 5px #00000015;
 }
 
-/* Titulos */
 h2 {
     color: #218c5a;
     margin-top: 0;
 }
 
-/* Textos dos campos */
 label {
     display: block;
     margin-top: 15px;
     margin-bottom: 5px;
 }
 
-/* Campos de preenchimento */
 input {
     width: 100%;
     padding: 10px;
@@ -57,7 +51,6 @@ input {
     box-sizing: border-box;
 }
 
-/* Botao de adicionar aparelho */
 button {
     background-color: #218c5a;
     color: white;
@@ -68,12 +61,10 @@ button {
     cursor: pointer;
 }
 
-/* Cor do botao ao passar o mouse */
 button:hover {
     background-color: #176b43;
 }
 
-/* Rodape */
 footer {
     text-align: center;
     padding: 20px;

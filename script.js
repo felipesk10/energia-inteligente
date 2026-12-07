@@ -1,8 +1,6 @@
 
-// Lista de aparelhos
 let aparelhos = [];
 
-// Recupera os aparelhos salvos no navegador
 let aparelhosSalvos = localStorage.getItem("aparelhos");
 
 if (aparelhosSalvos != null) {
@@ -17,7 +15,6 @@ if (aparelhosSalvos != null) {
     }
 }
 
-// Calcula o consumo usando potência em W ou kW
 function calcularConsumo(potencia, horas, dias, unidade) {
     if (unidade == "kW") {
         return potencia * horas * dias;
@@ -26,17 +23,14 @@ function calcularConsumo(potencia, horas, dias, unidade) {
     return (potencia * horas * dias) / 1000;
 }
 
-// Formata números com vírgula
 function formatarNumero(valor) {
     return valor.toFixed(2).replace(".", ",");
 }
 
-// Salva os aparelhos no navegador
 function salvarAparelhos() {
     localStorage.setItem("aparelhos", JSON.stringify(aparelhos));
 }
 
-// Alterna os campos do formulário
 function atualizarCampos() {
     let tipo = document.getElementById("tipoConsumo").value;
 
@@ -63,14 +57,12 @@ function atualizarCampos() {
     }
 }
 
-// Calcula o consumo de cada aparelho
 function obterConsumo(aparelho) {
-    // Consumo mensal conhecido
+  
     if (aparelho.tipo == "mensal") {
         return Number(aparelho.consumoMensal);
     }
 
-    // Aparelhos antigos eram cadastrados em watts
     let unidade = aparelho.tipo == "kW" ? "kW" : "W";
 
     return calcularConsumo(
@@ -81,7 +73,6 @@ function obterConsumo(aparelho) {
     );
 }
 
-// Mostra a lista e atualiza o resumo
 function mostrarAparelhos() {
     let lista = document.getElementById("listaAparelhos");
 
@@ -139,11 +130,9 @@ function mostrarAparelhos() {
         lista.appendChild(item);
     }
 
-    // Atualiza o consumo total
     document.getElementById("consumoTotal").textContent =
         formatarNumero(consumoTotal);
 
-    // Atualiza o custo total
     if (tarifaValida) {
         let custoTotal = consumoTotal * valorKwh;
 
@@ -155,12 +144,10 @@ function mostrarAparelhos() {
     }
 }
 
-// Cadastrar aparelho
 document.getElementById("btnAdicionar").onclick = function() {
     let campoTarifa = document.getElementById("valorKwh");
     let valorKwh = Number(campoTarifa.value);
 
-    // Verifica o valor da energia
     if (campoTarifa.value.trim() == "" ||
         !Number.isFinite(valorKwh) || valorKwh <= 0) {
         alert("Informe um valor válido para o kWh!");
@@ -183,7 +170,7 @@ document.getElementById("btnAdicionar").onclick = function() {
     };
 
     if (tipo == "mensal") {
-        // Cadastro pelo consumo da etiqueta
+    
         let campoMensal = document.getElementById("consumoMensal");
         let consumoMensal = Number(campoMensal.value);
 
@@ -198,7 +185,7 @@ document.getElementById("btnAdicionar").onclick = function() {
         aparelho.consumoMensal = consumoMensal;
 
     } else {
-        // Cadastro pela potência em W ou kW
+       
         let campoPotencia = document.getElementById("potencia");
         let campoHoras = document.getElementById("horas");
         let campoDias = document.getElementById("dias");
@@ -235,13 +222,13 @@ document.getElementById("btnAdicionar").onclick = function() {
         aparelho.dias = dias;
     }
 
-    // Adiciona e salva
+    
     aparelhos.push(aparelho);
 
     salvarAparelhos();
     mostrarAparelhos();
 
-    // Limpa os campos do aparelho
+    
     document.getElementById("nomeAparelho").value = "";
     document.getElementById("potencia").value = "";
     document.getElementById("horas").value = "";
@@ -249,22 +236,21 @@ document.getElementById("btnAdicionar").onclick = function() {
     document.getElementById("consumoMensal").value = "";
 };
 
-// Troca entre W, kW e consumo mensal
+
 document.getElementById("tipoConsumo").onchange = atualizarCampos;
 
-// Salva a tarifa e atualiza os cálculos
+
 document.getElementById("valorKwh").oninput = function() {
     localStorage.setItem("valorKwh", this.value);
     mostrarAparelhos();
 };
 
-// Recupera a tarifa salva
+
 let tarifaSalva = localStorage.getItem("valorKwh");
 
 if (tarifaSalva != null) {
     document.getElementById("valorKwh").value = tarifaSalva;
 }
 
-// Inicia o sistema
 atualizarCampos();
 mostrarAparelhos();
